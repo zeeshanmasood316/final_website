@@ -1,0 +1,25 @@
+# ============================================================
+# RAILWAY DEPLOYMENT CONFIG - CineFest
+# ============================================================
+# This file tells Railway how to build and run your app
+# DO NOT modify unless you know what you're doing
+# ---------------------------------------------------------------
+
+[build]
+# Use Nixpacks for building (auto-detects Node.js)
+builder = "nixpacks"
+
+[deploy]
+# Start command for production
+startCommand = "npm start"
+
+# Health check endpoint - Railway uses this to verify your app is running
+healthcheckPath = "/api/health"
+healthcheckTimeout = 100
+
+# Number of instances (1 for free tier)
+numReplicas = 1
+
+# Restart policy
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3

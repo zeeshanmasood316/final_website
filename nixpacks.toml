@@ -1,0 +1,18 @@
+# ============================================================
+# NIXPACKS BUILD CONFIG - CineFest
+# ============================================================
+# This file configures how Railway builds your app
+# Nixpacks auto-detects the stack and builds accordingly
+# ---------------------------------------------------------------
+
+[phases.build]
+# Commands to run during the build phase
+cmds = ["npm run build"]
+
+[phases.setup]
+# Node.js version
+nixpkgs-archive = "https://github.com/NixOS/nixpkgs/archive/nixos-24.05.tar.gz"
+
+[start]
+# Command to start the app
+cmd = "npm start"
